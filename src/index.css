@@ -1,0 +1,106 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root,
+[data-theme="emerald"] {
+  --kpp-bg: #FAF8F5;
+  --kpp-surface: #FFFFFF;
+  --kpp-surface-alt: #F1EFEA;
+  --kpp-border: #E5E0D6;
+  --kpp-border-strong: #D0C9BC;
+  --kpp-text: #141413;
+  --kpp-text-secondary: #57534E;
+  --kpp-muted: #78716C;
+  --kpp-accent: #1B4D3E;
+  --kpp-accent-hover: #143B2F;
+  --kpp-accent-fg: #FFFFFF;
+  --kpp-accent-soft: #E9F2EE;
+  --kpp-header-bg: rgba(250, 248, 245, 0.94);
+  --kpp-footer-bg: #163B30;
+  --kpp-footer-text: #F4F1EA;
+  --kpp-footer-muted: #C7D7D1;
+  --kpp-footer-border: rgba(255, 255, 255, 0.14);
+}
+
+[data-theme="amber"] {
+  --kpp-bg: #FAF7F3;
+  --kpp-surface: #FFFFFF;
+  --kpp-surface-alt: #F3EDE5;
+  --kpp-border: #E6DDD1;
+  --kpp-border-strong: #D2C4B4;
+  --kpp-text: #181411;
+  --kpp-text-secondary: #594D43;
+  --kpp-muted: #7D6E61;
+  --kpp-accent: #9A4D12;
+  --kpp-accent-hover: #7C3D0D;
+  --kpp-accent-fg: #FFFFFF;
+  --kpp-accent-soft: #F7ECE2;
+  --kpp-header-bg: rgba(250, 247, 243, 0.94);
+  --kpp-footer-bg: #3C2415;
+  --kpp-footer-text: #FAF6F0;
+  --kpp-footer-muted: #D8C7B8;
+  --kpp-footer-border: rgba(255, 255, 255, 0.14);
+}
+
+[data-theme="indigo"] {
+  --kpp-bg: #F8F9FB;
+  --kpp-surface: #FFFFFF;
+  --kpp-surface-alt: #EEF1F6;
+  --kpp-border: #DEE3EC;
+  --kpp-border-strong: #C5CEDE;
+  --kpp-text: #111622;
+  --kpp-text-secondary: #475266;
+  --kpp-muted: #687387;
+  --kpp-accent: #243B6B;
+  --kpp-accent-hover: #1B2D52;
+  --kpp-accent-fg: #FFFFFF;
+  --kpp-accent-soft: #EAEFF8;
+  --kpp-header-bg: rgba(248, 249, 251, 0.94);
+  --kpp-footer-bg: #172544;
+  --kpp-footer-text: #F5F7FB;
+  --kpp-footer-muted: #C4CFE3;
+  --kpp-footer-border: rgba(255, 255, 255, 0.14);
+}
+
+[data-theme="obsidian"].dark {
+  --kpp-bg: #111110;
+  --kpp-surface: #1B1B19;
+  --kpp-surface-alt: #242421;
+  --kpp-border: #2E2D29;
+  --kpp-border-strong: #42403A;
+  --kpp-text: #F4F1EA;
+  --kpp-text-secondary: #C8C2B8;
+  --kpp-muted: #9E988E;
+  --kpp-accent: #D4A359;
+  --kpp-accent-hover: #E0B470;
+  --kpp-accent-fg: #141413;
+  --kpp-accent-soft: rgba(212, 163, 89, 0.14);
+  --kpp-header-bg: rgba(17, 17, 16, 0.94);
+  --kpp-footer-bg: #0B0B0A;
+  --kpp-footer-text: #F4F1EA;
+  --kpp-footer-muted: #9E988E;
+  --kpp-footer-border: #2E2D29;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: var(--kpp-bg);
+    color: var(--kpp-text);
+  }
+
+  h1, h2, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

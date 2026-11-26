@@ -1,0 +1,6 @@
+{
+  "name": "Kipepeo.co.ke",
+  "description": "Modern Kenyan online store featuring curated fashion, beauty, electronics, footwear, and homeware with M-Pesa and card checkout.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

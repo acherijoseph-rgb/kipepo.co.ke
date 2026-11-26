@@ -1,0 +1,422 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Catalog item sold on Kipepeo.co.ke marketplace",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Product display title"
+        },
+        "slug": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "pattern": "^[a-z0-9-]+$",
+          "description": "URL-safe product slug"
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Fashion & Accessories",
+            "Beauty & Skincare",
+            "Electronics & Audio",
+            "Home & Living",
+            "Shoes & Bags"
+          ],
+          "maxLength": 48,
+          "description": "Primary product category"
+        },
+        "priceKes": {
+          "type": "number",
+          "description": "Current selling price in Kenyan Shillings (KES)"
+        },
+        "compareAtKes": {
+          "type": "number",
+          "description": "Optional original price in KES"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 1500,
+          "description": "Detailed product copy and specifications"
+        },
+        "imageUrl": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 180000,
+          "description": "Studio image URL or compressed thumbnail path"
+        },
+        "variants": {
+          "type": "array",
+          "description": "Available sizes, shades, or finishes (max 10)"
+        },
+        "stock": {
+          "type": "integer",
+          "description": "Available inventory units"
+        },
+        "featured": {
+          "type": "boolean",
+          "description": "Whether product appears on homepage showcase"
+        },
+        "isActive": {
+          "type": "boolean",
+          "description": "Whether product is publicly visible in store"
+        },
+        "deliveryEstimate": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Shipping lead time across Kenya"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp"
+        }
+      },
+      "required": [
+        "name",
+        "slug",
+        "category",
+        "priceKes",
+        "description",
+        "imageUrl",
+        "variants",
+        "stock",
+        "featured",
+        "isActive",
+        "deliveryEstimate",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Non-PII customer account record",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "role": {
+          "type": "string",
+          "enum": ["customer"],
+          "maxLength": 20
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "role", "createdAt", "updatedAt"]
+    },
+    "UserPrivateProfile": {
+      "title": "UserPrivateProfile",
+      "description": "Strictly private customer PII for Kenyan delivery",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 160
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 9,
+          "maxLength": 24
+        },
+        "county": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "deliveryAddress": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 240
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "fullName",
+        "email",
+        "phone",
+        "county",
+        "deliveryAddress",
+        "updatedAt"
+      ]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Full e-commerce order with delivery details and payment verification",
+      "type": "object",
+      "properties": {
+        "trackingCode": {
+          "type": "string",
+          "maxLength": 24,
+          "pattern": "^KPP-[0-9]{4}-[0-9A-Z]{4,8}$"
+        },
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "customerEmail": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 160
+        },
+        "customerPhone": {
+          "type": "string",
+          "minLength": 9,
+          "maxLength": 24
+        },
+        "county": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "deliveryAddress": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 240
+        },
+        "items": {
+          "type": "array",
+          "description": "Line items purchased (1 to 30 items)"
+        },
+        "subtotalKes": {
+          "type": "number"
+        },
+        "shippingKes": {
+          "type": "number"
+        },
+        "totalKes": {
+          "type": "number"
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["mpesa", "card"],
+          "maxLength": 16
+        },
+        "paymentStatus": {
+          "type": "string",
+          "enum": ["paid", "pending", "refunded"],
+          "maxLength": 16
+        },
+        "paymentReference": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 64
+        },
+        "status": {
+          "type": "string",
+          "enum": ["placed", "confirmed", "dispatched", "delivered", "cancelled"],
+          "maxLength": 24
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "trackingCode",
+        "userId",
+        "customerName",
+        "customerEmail",
+        "customerPhone",
+        "county",
+        "deliveryAddress",
+        "items",
+        "subtotalKes",
+        "shippingKes",
+        "totalKes",
+        "paymentMethod",
+        "paymentStatus",
+        "paymentReference",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "OrderTracking": {
+      "title": "OrderTracking",
+      "description": "Sanitized non-PII tracking projection lookup by tracking code",
+      "type": "object",
+      "properties": {
+        "trackingCode": {
+          "type": "string",
+          "maxLength": 24,
+          "pattern": "^KPP-[0-9]{4}-[0-9A-Z]{4,8}$"
+        },
+        "orderId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["placed", "confirmed", "dispatched", "delivered", "cancelled"],
+          "maxLength": 24
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["mpesa", "card"],
+          "maxLength": 16
+        },
+        "paymentStatus": {
+          "type": "string",
+          "enum": ["paid", "pending", "refunded"],
+          "maxLength": 16
+        },
+        "county": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "itemCount": {
+          "type": "integer"
+        },
+        "totalKes": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "trackingCode",
+        "orderId",
+        "userId",
+        "status",
+        "paymentMethod",
+        "paymentStatus",
+        "county",
+        "itemCount",
+        "totalKes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Inquiry": {
+      "title": "Inquiry",
+      "description": "Customer support inquiry submitted through Contact Us",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 160
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "message": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 2000
+        },
+        "status": {
+          "type": "string",
+          "enum": ["open", "resolved"],
+          "maxLength": 16
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "name", "email", "subject", "message", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Public storefront product catalog; admin-only writes"
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Customer non-PII account metadata"
+    },
+    "/users/{userId}/private/profile": {
+      "schema": { "$ref": "#/entities/UserPrivateProfile" },
+      "description": "Private customer delivery PII isolated from public reads"
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders containing shipping PII and payment receipts"
+    },
+    "/orderTracking/{trackingCode}": {
+      "schema": { "$ref": "#/entities/OrderTracking" },
+      "description": "Sanitized non-PII order status lookup keyed by trackingCode"
+    },
+    "/inquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/Inquiry" },
+      "description": "Authenticated customer support messages"
+    }
+  }
+}
